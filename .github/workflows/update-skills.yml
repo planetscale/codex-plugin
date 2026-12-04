@@ -125,6 +125,7 @@ jobs:
         with:
           branch: chore/update-vendored-skills
           delete-branch: true
+          sign-commits: true
           title: "chore: update vendored skills"
           commit-message: "chore: update vendored skills"
           body: |
