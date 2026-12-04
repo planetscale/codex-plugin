@@ -24,7 +24,7 @@ If you do not know which engine backs the database, determine it with the Planet
 | Skill | Path | Description |
 | --- | --- | --- |
 | `database-mysql` | `skills/database-mysql/SKILL.md` | Plan and review MySQL/InnoDB schema, indexing, query tuning, transactions, and operations. |
-| `database-neki` | `skills/database-neki/SKILL.md` | Overview and information about Neki, the sharded Postgres product by PlanetScale. |
+| `database-neki` | `skills/database-neki/SKILL.md` | Guidance for Neki, PlanetScale's distributed (sharded) Postgres. |
 | `database-postgres` | `skills/database-postgres/SKILL.md` | PostgreSQL best practices, query optimization, connection troubleshooting, and performance improvement. |
 | `database-vitess` | `skills/database-vitess/SKILL.md` | Vitess best practices, query optimization, and connection troubleshooting for PlanetScale Vitess databases. |
 <!-- END GENERATED INDEX -->
