@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/planetscale/codex-plugin/compare/v1.2.0...v1.3.0) (2026-12-07)
+
+
+### Features
+
+* add a support link to the OpenAI directory listing ([#11](https://github.com/planetscale/codex-plugin/issues/11)) ([37ef745](https://github.com/planetscale/codex-plugin/commit/37ef74551760658e58d3fd2635d283bd5ef71e1f))
+
 ## [1.2.0](https://github.com/planetscale/codex-plugin/compare/v1.1.0...v1.2.0) (2026-12-04)
 
 
