@@ -4,15 +4,11 @@ Thanks for contributing to the PlanetScale Codex plugin.
 
 ## Setup
 
-Clone the repository with Git submodules, or initialize them in an existing checkout:
-
-```bash
-git submodule update --init --recursive
-```
+Clone the repository normally. The plugin includes a copy of its skills.
 
 ## Skill changes
 
-Submit PlanetScale operating skill changes to [`planetscale/skills`](https://github.com/planetscale/skills) and database skill changes to [`planetscale/database-skills`](https://github.com/planetscale/database-skills). This repository should only update the corresponding submodule references.
+Submit PlanetScale operating skill changes to [`planetscale/skills`](https://github.com/planetscale/skills) and database skill changes to [`planetscale/database-skills`](https://github.com/planetscale/database-skills). The shared workflow updates the vendored files and records the source commits in `skill-sources.json`.
 
 ## Pull requests
 
