@@ -3,7 +3,7 @@
     {
       "repo": "skills",
       "url": "https://github.com/planetscale/skills",
-      "sha": "999045cfbad79222f38a99599eb96bc736feabee",
+      "sha": "6fbdefce12fc06259eba28e8797c8ace869d844e",
       "namespace": "planetscale",
       "skills": [
         "autonomous-execution-mode",
@@ -12,6 +12,7 @@
         "codebase-sqlcommenter-instrumentation",
         "customer-report-template",
         "mcp-agent-operating-model",
+        "neki-safety-review",
         "postgres-safety-review",
         "pscale-cli-automation",
         "query-insights-and-tags",
