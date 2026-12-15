@@ -27,19 +27,36 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
+      - name: Keep a weekly release as the only release PR
+        id: weekly
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main" > "$RUNNER_TEMP/pulls.json"
+          pending=$(jq --arg repo "$GITHUB_REPOSITORY" 'any(.[][];
+            .head.repo.full_name == $repo and (.head.ref | startswith("release-v")) and
+            any(.labels[]; .name == "autorelease: pending"))' "$RUNNER_TEMP/pulls.json")
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4
         id: release
         with:
           token: ${{ steps.app-token.outputs.token }}
+          skip-github-pull-request: ${{ steps.weekly.outputs.pending }}
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         if: ${{ steps.release.outputs.release_created }}
         with:
-          ref: ${{ steps.release.outputs.tag_name }}
+          ref: ${{ steps.release.outputs.sha }}
 
       - name: Create archive
         if: ${{ steps.release.outputs.release_created }}
+        env:
+          TAG: ${{ steps.release.outputs.tag_name }}
         run: |
+          for file in .codex-plugin/plugin.json; do
+            jq -e --arg tag "$TAG" '("v" + .version) == $tag' "$file"
+          done
           tar -czvf planetscale-codex-plugin.tar.gz \
             --dereference \
             .codex-plugin/ \
@@ -56,4 +73,5 @@ jobs:
         if: ${{ steps.release.outputs.release_created }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload ${{ steps.release.outputs.tag_name }} planetscale-codex-plugin.tar.gz
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh release upload "$TAG" planetscale-codex-plugin.tar.gz
