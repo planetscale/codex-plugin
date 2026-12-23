@@ -36,11 +36,11 @@ This plugin vendors skills from two upstream repositories:
 | [`planetscale/skills`](https://github.com/planetscale/skills) | `skills/` | PlanetScale operating/assessment skills |
 | [`planetscale/database-skills`](https://github.com/planetscale/database-skills) | `skills/` | Engine skills for MySQL, Postgres, Vitess, and Neki |
 
-Both track `main`. The sync script copies each upstream skill directory directly under `skills/`, using the frontmatter `name` as the directory name after stripping the `planetscale-` prefix from operating skills and adding the `database-` prefix to engine skills. It skips upstream directories without a `SKILL.md` and records source commit SHAs, namespaces, and vendored names in `skill-sources.json`.
+Both track `main`. The sync script copies each upstream skill directory directly under `skills/`, using the frontmatter `name` as the directory name after stripping the `planetscale-` prefix from operating skills and adding the `database-` prefix to engine skills. It validates the skill manifests and records source commit SHAs, namespaces, and vendored names in `skill-sources.json`.
 
 Each namespace has an index skill at `skills/database/SKILL.md` or `skills/planetscale/SKILL.md`. The index tables link to every child skill and are generated from the child frontmatter descriptions. Their source prose and generated-region markers live in `skill-index/`; edit those templates rather than the rendered indexes.
 
-The 19 source skills are direct siblings under `skills/` so both legacy and direct-child skill discovery can load them. Operating skills use names such as `safe-orchestrator`, while engine skills use the `database-` prefix, such as `database-mysql`.
+The source skills are direct siblings under `skills/` so both legacy and direct-child skill discovery can load them. Operating skills use names such as `safe-orchestrator`, while engine skills use the `database-` prefix, such as `database-mysql`.
 
 ### Local sync and testing
 
@@ -50,11 +50,7 @@ Clone the repository normally:
 git clone https://github.com/planetscale/codex-plugin.git
 ```
 
-Refresh vendored skills from upstream:
-
-```bash
-python3 scripts/sync-skills.py
-```
+For a local preview, use the [shared builder](https://github.com/planetscale/skills/blob/main/.github/plugin-sync.md) in a disposable checkout.
 
 Add a personal or repo marketplace that points at this working copy, then install the plugin and restart the ChatGPT desktop app or Codex CLI.
 
@@ -93,11 +89,11 @@ codex plugin marketplace add /absolute/path/to/codex-plugin
 2. Confirm PlanetScale operating skills (for example `safe-orchestrator`) are available.
 3. Confirm the `database-mysql`, `database-postgres`, `database-vitess`, and `database-neki` skills are available.
 
-### Automated weekly updates
+### Weekly updates
 
-GitHub Actions runs `.github/workflows/update-skills.yml` weekly and also supports manual runs (`workflow_dispatch`).
+The [shared workflow](https://github.com/planetscale/skills/actions/workflows/sync-plugins.yml) checks both upstream repositories every Monday at 09:00 UTC. It opens or refreshes one PR containing the updated skills, MCP configuration, changelog and patch version when something changes. Make skill edits upstream.
 
-It runs `scripts/sync-skills.py`, validates the vendored layout, and opens a PR when the vendored skills, third-party licenses, or provenance file change. The PR body includes compare links to the upstream commits.
+On merge, Release Please tags the change and the release workflow uploads the plugin archive.
 
 ## Contributing
 
