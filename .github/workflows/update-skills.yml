@@ -140,8 +140,8 @@ jobs:
           branch: chore/update-vendored-skills
           delete-branch: true
           sign-commits: true
-          title: "chore: update vendored skills"
-          commit-message: "chore: update vendored skills"
+          title: "fix(skills): update vendored skills"
+          commit-message: "fix(skills): update vendored skills"
           body: |
             This automated PR updates the vendored skills to the latest `main` commits.
 
